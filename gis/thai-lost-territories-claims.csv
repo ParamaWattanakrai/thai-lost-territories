@@ -1,0 +1,72 @@
+﻿map_id,map_year,number,territory_id,territory,territory_th,year_be_printed,year_ce,lost_to_printed,claimed_km2,drawn_km2,on_1940_map
+rtsd_1940,1940,1,penang,Penang,เกาะหมาก (ปีนัง),2329–2343,1786–1800,Britain,,1420,True
+rtsd_1940,1940,2,tenasserim,Tenasserim coast,มะริด ทวาย ตะนาวศรี,2336,1793,Burma,,37700,True
+rtsd_1940,1940,3,cambodia_1867,Cambodia,เขมร,2410,1867,France,,119600,True
+rtsd_1940,1940,4,sip_song_chau_tai,Sip Song Chau Tai,สิบสองจุไทย,2431,1888,France,,62900,True
+rtsd_1940,1940,5,laos_1893,Left bank of the Mekong,ฝั่งซ้ายแม่น้ำโขง,2436,1893,France,,229100,True
+rtsd_1940,1940,6,west_bank_1904,Right bank of the Mekong,ฝั่งขวาแม่น้ำโขง,2447,1904,France,,39300,True
+rtsd_1940,1940,7,west_cambodia_1907,Western Cambodia,มณฑลบูรพา,2450,1907,France,,34000,True
+rtsd_1940,1940,8,malay_1909,Four Malay states,ไทรบุรี กลันตัน ตรังกานู ปะลิส,2452,1909,Britain,,38000,True
+phunphon_1957,c. 1957,1,tenasserim,Tenasserim coast,มะริด ทวาย ตะนาวศรี,2368,1826,Britain,,37400,True
+phunphon_1957,c. 1957,2,cambodia_1867,Cambodia,เขมร,2410,1867,France,,113500,True
+phunphon_1957,c. 1957,3,sip_song_chau_tai,Sip Song Chau Tai,สิบสองจุไทย,2431,1888,France,,60300,True
+phunphon_1957,c. 1957,4,laos_1893,Left bank of the Mekong,ฝั่งซ้ายแม่น้ำโขง,2436,1893,France,,222900,True
+phunphon_1957,c. 1957,5,west_bank_1904,Right bank of the Mekong,ฝั่งขวาแม่น้ำโขง,2446,1904,France,,42200,True
+phunphon_1957,c. 1957,6,west_cambodia_1907,Western Cambodia,มณฑลบูรพา,2449,1907,France,,34400,True
+phunphon_1957,c. 1957,7,malay_1909,Four Malay states,ไทรบุรี กลันตัน ตรังกานู ปะลิส,2451,1909,Britain,,39100,True
+thongbai_1963,1963,1,penang,Penang,เกาะหมาก (ปีนัง),2329–2343,1786–1800,Britain,,1020,True
+thongbai_1963,1963,2,tenasserim,Tenasserim coast,มะริด ทวาย ตะนาวศรี,2336,1793,Burma,,38500,True
+thongbai_1963,1963,3,cambodia_1867,Cambodia,เขมร,2410,1867,France,,106100,True
+thongbai_1963,1963,4,sip_song_chau_tai,Sip Song Chau Tai,สิบสองจุไทย,2431,1888,France,,25500,True
+thongbai_1963,1963,5,laos_1893,Left bank of the Mekong,ฝั่งซ้ายแม่น้ำโขง,2436,1893,France,,235300,True
+thongbai_1963,1963,6,west_bank_1904,Right bank of the Mekong,ฝั่งขวาแม่น้ำโขง,2447,1904,France,,45300,True
+thongbai_1963,1963,7,west_cambodia_1907,Western Cambodia,มณฑลบูรพา,2450,1907,France,,34800,True
+thongbai_1963,1963,8,malay_1909,Four Malay states,ไทรบุรี กลันตัน ตรังกานู ปะลิส,2452,1909,Britain,,37200,True
+wyatt_1984,1984,1,penang,Penang,เกาะหมาก (ปีนัง),,1785–1800,Britain,,1020,True
+wyatt_1984,1984,2,cambodia_1867,Cambodia,เขมร,,1867,France,,108200,True
+wyatt_1984,1984,3,sip_song_chau_tai,Sip Song Chau Tai,สิบสองจุไทย,,1888,France,,64900,True
+wyatt_1984,1984,4,laos_1893,Left bank of the Mekong,ฝั่งซ้ายแม่น้ำโขง,,1893,France,,197300,True
+wyatt_1984,1984,5,west_bank_1904,Right bank of the Mekong,ฝั่งขวาแม่น้ำโขง,,1904,France,,38900,True
+wyatt_1984,1984,6,west_cambodia_1907,Western Cambodia,มณฑลบูรพา,,1907,France,,42400,True
+wyatt_1984,1984,7,malay_1909,Four Malay states,ไทรบุรี กลันตัน ตรังกานู ปะลิส,,1909,Britain,,40600,True
+rtsd_2003,2003,1,tenasserim,Tenasserim coast,มะริด ทวาย ตะนาวศรี,2334,1791,Became independent,,37300,True
+rtsd_2003,2003,2,penang,Penang,เกาะหมาก (ปีนัง),2369,1826,Britain,,1020,True
+rtsd_2003,2003,3,hsenwi,Hsenwi and Shan states,แสนหวี,2359,1816,Became independent,,95700,False
+rtsd_2003,2003,4,perak,Perak,เปรัก,2369,1826,Britain,,14900,False
+rtsd_2003,2003,5,sipsong_panna,Sipsong Panna,สิบสองปันนา,2393,1850,China,,62000,False
+rtsd_2003,2003,6,cambodia_1867,Cambodia,เขมร,2410,1867,France,,107000,True
+rtsd_2003,2003,7,laos_1893,Left bank of the Mekong,ฝั่งซ้ายแม่น้ำโขง,2436,1893,France,,225000,True
+rtsd_2003,2003,8,salween_1890s,East of the Salween,ฝั่งซ้ายแม่น้ำสาละวิน,2437,1894,Not stated,,57700,False
+rtsd_2003,2003,9,pahang,Pahang,ปาหัง,2438,1895,Britain,,37300,False
+rtsd_2003,2003,10,west_bank_1904,Right bank of the Mekong,ฝั่งขวาแม่น้ำโขง,2447,1904,France,,40300,True
+rtsd_2003,2003,11,west_cambodia_1907,Western Cambodia,มณฑลบูรพา,2450,1907,France,,36800,True
+rtsd_2003,2003,12,malay_1909,Four Malay states,ไทรบุรี กลันตัน ตรังกานู ปะลิส,2452,1909,Britain,,32000,True
+rtsd_2003,2003,13,preah_vihear,Preah Vihear temple,ปราสาทพระวิหาร,2505,1962,Cambodia,,,False
+video_2008,c. 2008–11,1,penang,Penang,เกาะหมาก (ปีนัง),2329,1786,Britain,325,300,True
+video_2008,c. 2008–11,2,tenasserim,Tenasserim coast,มะริด ทวาย ตะนาวศรี,2336,1794,Burma,55000,37200,True
+video_2008,c. 2008–11,3,ha_tien,Hà Tiên / Banteay Meas,บันทายมาศ,2353,1810,France,,32900,False
+video_2008,c. 2008–11,4,hsenwi,Hsenwi and Shan states,แสนหวี,2368,1825,Burma,90000,95200,False
+video_2008,c. 2008–11,5,perak,Perak,เปรัก,2369,1826,Britain,,45400,False
+video_2008,c. 2008–11,6,sipsong_panna,Sipsong Panna,สิบสองปันนา,2393,1850,China,60000,68200,False
+video_2008,c. 2008–11,7,cambodia_1867,Cambodia,เขมร,2410,1867,France,124000,102400,True
+video_2008,c. 2008–11,8,sip_song_chau_tai,Sip Song Chau Tai,สิบสองจุไทย,2431,1888,France,87000,22700,True
+video_2008,c. 2008–11,9,salween_1890s,East of the Salween,ฝั่งซ้ายแม่น้ำสาละวิน,2435,1892,Britain,30000,49500,False
+video_2008,c. 2008–11,10,laos_1893,Left bank of the Mekong,ฝั่งซ้ายแม่น้ำโขง,2436,1893,France,143000,359000,True
+video_2008,c. 2008–11,11,west_bank_1904,Right bank of the Mekong,ฝั่งขวาแม่น้ำโขง,2446,1904,France,62500,49000,True
+video_2008,c. 2008–11,12,west_cambodia_1907,Western Cambodia,มณฑลบูรพา,2449,1907,France,51000,62000,True
+video_2008,c. 2008–11,13,malay_1909,Four Malay states,ไทรบุรี กลันตัน ตรังกานู ปะลิส,2451,1909,Britain,80000,86200,True
+video_2008,c. 2008–11,14,preah_vihear,Preah Vihear temple,ปราสาทพระวิหาร,2505,1962,Cambodia,2,,False
+crma_2013,2013,1,penang,Penang,เกาะหมาก (ปีนัง),2329,1786,Britain,375,300,True
+crma_2013,2013,2,tenasserim,Tenasserim coast,มะริด ทวาย ตะนาวศรี,2336,1794,Burma,55000,38500,True
+crma_2013,2013,3,ha_tien,Hà Tiên / Banteay Meas,บันทายมาศ,2353,1810,France,3000,39400,False
+crma_2013,2013,4,hsenwi,Hsenwi and Shan states,แสนหวี,2368,1825,Burma,60000,126000,False
+crma_2013,2013,5,perak,Perak,เปรัก,2369,1826,Britain,62000,25700,False
+crma_2013,2013,6,sipsong_panna,Sipsong Panna,สิบสองปันนา,2393,1850,France,60000,97100,False
+crma_2013,2013,7,cambodia_1867,Cambodia,เขมร,2410,1867,France,124000,91000,True
+crma_2013,2013,8,sip_song_chau_tai,Sip Song Chau Tai,สิบสองจุไทย,2431,1888,France,87000,26000,True
+crma_2013,2013,9,salween_1890s,East of the Salween,ฝั่งซ้ายแม่น้ำสาละวิน,2435,1892,Britain,30000,36600,False
+crma_2013,2013,10,laos_1893,Left bank of the Mekong,ฝั่งซ้ายแม่น้ำโขง,2436,1893,France,143000,232100,True
+crma_2013,2013,11,west_bank_1904,Right bank of the Mekong,ฝั่งขวาแม่น้ำโขง,2446,1904,France,25500,45700,True
+crma_2013,2013,12,west_cambodia_1907,Western Cambodia,มณฑลบูรพา,2449,1907,France,51000,49500,True
+crma_2013,2013,13,malay_1909,Four Malay states,ไทรบุรี กลันตัน ตรังกานู ปะลิส,2451,1909,Britain,80000,44500,True
+crma_2013,2013,14,preah_vihear,Preah Vihear temple,ปราสาทพระวิหาร,2505,1962,Cambodia,2,,False

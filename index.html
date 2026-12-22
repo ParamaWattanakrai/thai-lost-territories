@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Thai Lost Territories</title>
+<meta name="description" content="Seven maps of Thailand's lost territories, 1940 to 2013, traced onto real coordinates, laid over a modern map and compared.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="lib/maplibre-gl.css">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<header class="band"><div class="in">
+  <button id="look" type="button">Dark mode</button>
+  <h1>Thai Lost Territories</h1>
+  <p class="lead">How eight losses became fourteen. Later maps mostly added older events and drew a larger Siam around them. Of the losses the 1940 map leaves out, only Preah Vihear (1962) happened after it was printed.</p>
+</div></header>
+
+<section class="band tool" id="atlas"><div class="in">
+  <div id="tabs" role="group" aria-label="Choose a map"></div>
+  <div class="duo">
+    <div class="map"><div id="map" role="region" aria-label="Map of the selected claims over modern Southeast Asia"></div><p id="note" role="status" hidden></p></div>
+    <div>
+      <h2 id="mh"></h2><p id="ms" class="soft"></p>
+      <div class="ctls">
+        <label class="rng" for="op"><span>Zone colour</span><input id="op" type="range" min="0" max="100" value="60"></label>
+        <label class="rng" for="scan"><span>Original scan</span><input id="scan" type="range" min="0" max="100" value="0"></label>
+        <div class="pair">
+          <label for="base">Modern map<select id="base"><option value="liberty">Detailed (OpenStreetMap)</option><option value="positron">Pale (OpenStreetMap)</option><option value="simple">Simple (works offline)</option></select></label>
+          <label for="cmp">Outline another map<select id="cmp"></select></label>
+          <label for="ver">Boundary lines<select id="ver"><option value="snap">Matched to real borders</option><option value="drawn">Exactly as drawn</option></select></label>
+          <label for="sheet" id="shl">1940 sheet<select id="sheet"><option value="rtsd_1940">Hatched (traced)</option><option value="rtsd_1940_colour">Colour (cross-check)</option></select></label>
+        </div>
+      </div>
+      <ol id="leg"></ol>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="areas"><div class="in">
+  <h2>Two maps, nearly the same total, very different shapes</h2>
+  <p>The video and the 2013 CRMA poster both state about 780,000 km² lost. Traced from their own drawings, the video colours in about 1,010,000 km² and the poster about 852,000. Sip Song Chau Tai is drawn at less than a third of its stated size on both, while the video draws the left bank of the Mekong at two and a half times the figure it gives.</p>
+  <p class="key"><b class="k1">Stated by the map</b><b class="k2">Traced from its drawing</b><span>Areas in km²</span></p>
+  <table class="ab" id="ab"></table>
+  <p class="soft">The video’s stated figures come from a transcription of its narration, which gives none for Hà Tiên or Perak, so its total covers twelve areas. Its traced figures are rough: the sketch can be 50 km out of place.</p>
+  <button id="both" class="btn">Show both on the map</button>
+</div></section>
+
+<section class="band" id="claims"><div class="in">
+  <h2>Seven claims appear only after 2000</h2>
+  <p>Red bars mark claims that none of the 1940 to 1984 maps make. The 2003 map introduces six of them but leaves out Sip Song Chau Tai. The video and the 2013 map bring that back, drop Pahang and add Hà Tiên, which is how they reach fourteen. Each number is the one that map uses.</p>
+  <div class="scroll"><table class="mx" id="mx"></table></div>
+</div></section>
+
+<section class="band alt" id="method"><div class="in">
+  <h2>How far to trust the lines</h2>
+  <div class="cols"><div><h3>Position</h3><ul>
+    <li><b>1940 to 2013 printed maps:</b> roughly 5 to 15 km along coasts and borders. Test cities on the 1940 sheet, not used to align it, land a median 8 km from their true position.</li>
+    <li><b>Video map:</b> roughly 50 km, sometimes more. It’s a loose sketch with no numbers on it, so its numbering is inferred from the narration and position. The Perak and Malay split is the least certain.</li>
+    <li><b>Filled coast:</b> the video sketch leaves a chip of about 16,000 km² between zones 7 and 10, from Nha Trang to Phan Thiet. The traced zones fill it, so they differ from the original scan there.</li>
+    <li><b>Matched to real borders</b> moves a line only where it runs within about 7 to 11 km of a real coast, border, the Mekong or the Salween (22 km for the video). <b>Exactly as drawn</b> leaves inland lines where the map put them.</li>
+  </ul></div><div><h3>Reading the claims</h3><ul>
+    <li>These shapes show what each map claims. They don’t show borders that existed at the time.</li>
+    <li>Preah Vihear is a point, because the maps enlarge it to make it visible.</li>
+    <li>2446 and 2447 are the same 1904 treaty. The Thai year began in April until 1941, so February 1904 was still 2446.</li>
+    <li>The two 1940 sheets differ slightly: the colour one also shades northern Perak.</li>
+  </ul></div></div>
+  <p class="soft">Modern map: OpenStreetMap data served by OpenFreeMap. Simple map, coastlines, borders and rivers: Natural Earth.</p>
+</div></section>
+
+<script src="js/claims.js"></script>
+<script src="data/basemap.js"></script>
+<script src="data/zones.js"></script>
+<script src="lib/maplibre-gl.js"></script>
+<script src="js/app.js"></script>
+</body></html>
