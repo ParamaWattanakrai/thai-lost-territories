@@ -48,6 +48,7 @@ function compose(base) {
       {id:'x-thailand-line',type:'line',source:'thailand',layout:{'line-join':'round'},paint:{'line-color':'#17202a','line-width':1.3}},
       {id:'x-line',type:'line',source:'zones',layout:{'line-join':'round'},paint:{'line-color':'#17202a','line-width':1.3}},
       {id:'x-on',type:'line',source:'zones',filter:['==',['get','t'],''],layout:{'line-join':'round'},paint:{'line-color':'#17202a','line-width':3.4}},
+      {id:'x-compare-halo',type:'line',source:'compare',layout:{'line-join':'round'},paint:{'line-color':'#ffffff','line-width':5,'line-opacity':.85}},
       {id:'x-compare',type:'line',source:'compare',layout:{'line-join':'round'},paint:{'line-color':'#c4161c','line-width':2.2,'line-dasharray':[3,1.6]}},
       ...labels]};
 }
@@ -102,7 +103,7 @@ const pick = (id, ver) => ({type:'FeatureCollection', features:ZONES.features.fi
 function paint() {
   if (!ready) return;
   const zs = pick(st.map, st.ver);
-  map.getSource('zones').setData(zs); map.getSource('compare').setData(st.cmp === 'modern' ? BASEMAP.borders : st.cmp && st.cmp !== st.map ? pick(st.cmp, st.ver) : EMPTY);
+  map.getSource('zones').setData(zs); map.getSource('compare').setData(st.cmp && st.cmp !== st.map ? {type:'FeatureCollection', features:OUTLINES.features.filter(f => f.properties.map === st.cmp && f.properties.version === st.ver)} : EMPTY);
   markers.forEach(m => m.remove()); markers = [];
   const put = (cls, text, at, offset) => { const e = document.createElement('div'); e.className = 'mk'; e.innerHTML = `<div class="${cls}"></div>`; e.firstChild.textContent = text; e.style.pointerEvents = 'none'; markers.push(new maplibregl.Marker({element:e, offset}).setLngLat(at).addTo(map)); };
   for (const f of zs.features) for (const at of f.properties.labels) put('num', f.properties.n, at, f.properties.t === 'penang' ? [-18, 0] : [0, 0]);
@@ -131,7 +132,7 @@ function draw() {
   const m = mapOf(st.map), cs = claimsOf(st.map);
   for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.dataset.m === st.map);
   $('mh').textContent = `${m.author}, ${m.year}`;
-  $('mw').innerHTML = `${m.th ? `<span lang="th">${m.th}</span><br>` : ''}<b>${m.work}</b>${m.en ? ` (${m.en})` : ''}`;
+  $('mw').innerHTML = `${m.th ? `<span lang="th">${m.th}</span><br>` : ''}<b>${m.work}</b>${m.en ? ` (${m.en})` : ''}${m.military ? '<br><span class="mil">Made by a military body</span>' : ''}`;
   $('ms').textContent = `${m.losses} losses, about ${fmt(m.drawn)} km² drawn` + (m.beyond1940 > 500 ? `, ${fmt(m.beyond1940)} km² of it outside the 1940 outline.` : '.');
   for (const k of ['base','cmp','ver','op','scan','sheet']) $(k).value = st[k];
   $('shl').style.display = st.map === 'rtsd_1940' ? '' : 'none';
@@ -140,7 +141,7 @@ function draw() {
   const h = '#' + st.map.replace('_', '-'); if (location.hash !== h) history.replaceState(null, '', h);
 }
 function choose(id) { st.map = id; if (!claimsOf(id).some(c => c.t === st.sel)) st.sel = null; draw(); }
-$('tabs').innerHTML = MAPS.map(m => `<button data-m="${m.id}"><b>${m.year}</b>${m.losses} losses</button>`).join('');
+$('tabs').innerHTML = MAPS.map(m => `<button data-m="${m.id}"><b>${m.year}</b>${m.losses} losses${m.military ? '<br><span class="mil">Military</span>' : ''}</button>`).join('');
 $('tabs').onclick = e => { const b = e.target.closest('button'); if (b) choose(b.dataset.m); };
 $('cmp').innerHTML = '<option value="">None</option><option value="modern">Modern borders</option>' + MAPS.map(m => `<option value="${m.id}">${m.year}, ${m.losses} losses</option>`).join('');
 $('leg').onclick = e => { const b = e.target.closest('button'); if (!b) return; st.sel = st.sel === b.dataset.t ? null : b.dataset.t; mark(); const f = ZONES.features.find(f => f.properties.map === st.map && f.properties.version === st.ver && f.properties.t === st.sel); open(st.sel, f ? f.properties.labels[0] : TEMPLE); };
@@ -166,27 +167,30 @@ $('mx').innerHTML = `<thead><tr><th>Claimed loss</th>${MAPS.map(m => `<th>${m.ye
 // graph: claims and area against year of publication, two panels on one time axis
 const NS = 'http://www.w3.org/2000/svg';
 function graph() {
-  const w = $('graph').clientWidth, narrow = w < 560, L = narrow ? 34 : 52, R = narrow ? 26 : 40, H = 520, X = y => L + (y - 1937) / (2016 - 1937) * (w - L - R);
-  const P1 = {top:44, bot:214, max:15, ticks:[0,5,10,15], f:v => v}, P2 = {top:292, bot:472, max:1200, ticks:[0,400,800,1200], f:fmt};
+  const w = $('graph').clientWidth, narrow = w < 560, L = narrow ? 48 : 60, R = narrow ? 52 : 78, H = 606, X = y => L + (y - 1937) / (2016 - 1937) * (w - L - R);
+  const P1 = {top:58, bot:236, max:15, ticks:[0,5,10,15], f:v => v}, P2 = {top:336, bot:536, max:1200, ticks:[0,400,800,1200], f:v => v ? fmt(v) + 'K' : 0};
   const Y = (p, v) => p.bot - v / p.max * (p.bot - p.top), area = m => m.drawn / 1000, stated = {video_2008:sum(A, 'stated') / 1000, crma_2013:sum(C, 'stated') / 1000};
-  const grid = p => p.ticks.map(t => `<line x1="${L}" x2="${w - R + 14}" y1="${Y(p,t)}" y2="${Y(p,t)}" stroke="var(--rule)"/><text x="${L - 7}" y="${Y(p,t) + 5}" text-anchor="end">${p.f(t)}</text>`).join('');
+  const grid = p => p.ticks.map(t => `<line x1="${L}" x2="${w - R + 6}" y1="${Y(p,t)}" y2="${Y(p,t)}" stroke="var(--rule)"/><text x="${L - 7}" y="${Y(p,t) + 5}" text-anchor="end">${p.f(t)}</text>`).join('');
   const path = (p, v) => `<path d="M${MAPS.map(m => X(m.x) + ' ' + Y(p, v(m))).join('L')}" fill="none" stroke="var(--deep)" stroke-width="2" stroke-linejoin="round"/>`;
-  const years = narrow ? [1940,1960,1980,2000] : [1940,1950,1960,1970,1980,1990,2000,2010];
-  const side = m => m.id === 'video_2008' || (narrow && m.id === 'rtsd_2003') ? 'end' : m.id === 'crma_2013' ? 'start' : 'middle', dx = m => ({video_2008:3, crma_2013:-3})[m.id] || 0;
-  const dot = m => { const x = X(m.x), y1 = Y(P1, m.losses), y2 = Y(P2, area(m)), s = stated[m.id];
-    const tip = `${m.author}, ${m.year}: ${m.losses} losses, about ${fmt(m.drawn)} km² traced${s ? `, ${fmt(Math.round(s * 1000))} km² stated` : ''}`, half = m.x > 2005 ? (X(2013) - X(2009.5)) / 2 : 17;
-    return `<a href="#${m.id.replace('_','-')}" data-m="${m.id}" aria-label="${tip}"><title>${tip}</title><rect class="hit" x="${x - half}" y="${P1.top - 14}" width="${half * 2}" height="${P2.bot - P1.top + 14}"/>` +
-      `<circle cx="${x}" cy="${y1}" r="5" fill="var(--deep)" stroke="var(--alt)" stroke-width="2"/><text class="v" x="${x + dx(m)}" y="${y1 - 12}" text-anchor="${side(m)}">${m.losses}</text>` +
-      (s ? `<rect x="${x - 4.5}" y="${Y(P2,s) - 4.5}" width="9" height="9" fill="var(--pale)" stroke="var(--alt)" stroke-width="1.5"/>` : '') +
-      `<circle cx="${x}" cy="${y2}" r="5" fill="var(--deep)" stroke="var(--alt)" stroke-width="2"/><text class="v" x="${x + dx(m)}" y="${narrow && m.id === 'thongbai_1963' ? y2 + 22 : y2 - 12}" text-anchor="${side(m)}">${fmt(area(m))}</text></a>`; };
+  // where each label sits, so neighbours never touch: above, below, left or right of its mark
+  const spot = {phunphon_1957:['below','above'], thongbai_1963:['above','below'], rtsd_1940:['above', narrow ? 'below' : 'above'], wyatt_1984:['below','below'], rtsd_2003:['left','left'], crma_2013:['right','right']};
+  const label = (m, i, x, y, v) => { const s = (spot[m.id] || ['above','above'])[i], at = {above:[0,-27,'middle'], below:[0,22,'middle'], left:[-10,-14,'end'], right:[11,-3,'start']}[s];
+    return `<text x="${x + at[0]}" y="${y + at[1]}" text-anchor="${at[2]}" class="${m.military ? 'm' : 'n'}">${m.short}</text><text class="v" x="${x + at[0]}" y="${y + at[1] + 16}" text-anchor="${at[2]}">${v}</text>`; };
+  const shape = (m, x, y) => m.military ? `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" fill="var(--army)" stroke="var(--alt)" stroke-width="2"/>` : `<circle cx="${x}" cy="${y}" r="5.5" fill="var(--deep)" stroke="var(--alt)" stroke-width="2"/>`;
+  const dash = (x, y) => `<rect x="${x - 8}" y="${y - 2}" width="16" height="4" fill="var(--pale)"/>`;
+  const mark = m => { const x = X(m.x), y1 = Y(P1, m.losses), y2 = Y(P2, area(m)), s = stated[m.id];
+    const tip = `${m.author}, ${m.year}${m.military ? ' (military)' : ''}: ${m.losses} losses, about ${fmt(m.drawn)} km² traced${s ? `, ${fmt(Math.round(s * 1000))} km² stated` : ''}`, half = m.x > 2005 ? (X(2013) - X(2009.5)) / 2 : Math.min(17, (X(1963) - X(1957)) / 2);
+    return `<a href="#${m.id.replace('_','-')}" data-m="${m.id}" aria-label="${tip}"><title>${tip}</title><rect class="hit" x="${x - half}" y="${P1.top - 14}" width="${half * 2}" height="${P2.bot - P1.top + 14}"/>${s ? dash(x, Y(P2, s)) : ''}${shape(m, x, y1)}${label(m, 0, x, y1, m.losses)}${shape(m, x, y2)}${label(m, 1, x, y2, fmt(area(m)) + 'K')}</a>`; };
+  // the axis marks the years the maps came out; crowded ones drop to a second row
+  const low = {video_2008:1, thongbai_1963:narrow}, year = m => { const x = X(m.x), d = low[m.id] ? 17 : 0; return `<line x1="${x}" x2="${x}" y1="${P1.top}" y2="${P1.bot}" stroke="var(--rule)" stroke-dasharray="2 4"/><line x1="${x}" x2="${x}" y1="${P2.top}" y2="${P2.bot + 7 + d}" stroke="var(--rule)" stroke-dasharray="2 4"/><text x="${x + (narrow ? ({rtsd_2003:-7, crma_2013:9})[m.id] || 0 : 0)}" y="${P2.bot + 22 + d}" text-anchor="middle">${m.year.replace('c. ', narrow ? '' : 'c. ')}</text>`; };
   $('graph').innerHTML = `<svg xmlns="${NS}" viewBox="0 0 ${w} ${H}" height="${H}" role="group" aria-label="Claims and area by year of publication">` +
-    `<text class="t" x="0" y="16">Losses claimed</text>${grid(P1)}${path(P1, m => m.losses)}` +
-    `<text class="t" x="0" y="248">Area, thousand km²</text><circle cx="6" cy="267" r="5" fill="var(--deep)"/><text x="17" y="272">Traced from the drawing</text><rect x="${narrow ? 186 : 200}" y="262" width="9" height="9" fill="var(--pale)"/><text x="${narrow ? 201 : 215}" y="272">Stated by the map</text>${grid(P2)}${path(P2, area)}` +
-    years.map(y => `<text x="${X(y)}" y="${H - 20}" text-anchor="middle">${y}</text>`).join('') + `<text x="${(L + w - R) / 2}" y="${H}" text-anchor="middle">Year the map was published</text>` + MAPS.map(dot).join('') + '</svg>';
+    `<text class="t" x="0" y="16">Losses claimed</text><rect x="${narrow ? 120 : 140}" y="4" width="14" height="14" fill="var(--army)"/><text x="${narrow ? 140 : 160}" y="16">Military body</text><circle cx="${narrow ? 240 : 268}" cy="11" r="5.5" fill="var(--deep)"/><text x="${narrow ? 251 : 279}" y="16">Anyone else</text>${grid(P1)}` +
+    `<text class="t" x="0" y="292">Area in km²</text>${dash(narrow ? 128 : 148, 287)}<text x="${narrow ? 142 : 162}" y="292">Total stated by the map</text>${grid(P2)}` +
+    MAPS.map(year).join('') + path(P1, m => m.losses) + path(P2, area) + `<path d="M${X(2008)} ${P2.bot}H${X(2011)}" stroke="var(--deep)" stroke-width="3"/><text x="${(L + w - R) / 2}" y="${H - 4}" text-anchor="middle">Year the map was published</text>` + MAPS.map(mark).join('') + '</svg>';
 }
 graph(); new ResizeObserver(graph).observe($('graph'));
 $('graph').onclick = e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); choose(a.dataset.m); $('atlas').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); };
-$('refs').innerHTML = MAPS.map(m => `<li>${m.author}${m.th ? ` (<span lang="th">${m.th}</span>)` : ''}. <b>${m.work}</b>${m.en ? ` (${m.en})` : ''}. ${m.ref}${m.links.length ? ' ' + m.links.map(([t, u]) => `<a href="${u}">${t}</a>`).join(', ') + '.' : ''}</li>`).join('');
+$('refs').innerHTML = REFERENCES.map(([t, u]) => `<p>${t}${u ? ` <a href="${u}">${decodeURI(u)}</a>` : ''}</p>`).join('');
 
 const h0 = location.hash.slice(1).replace('-', '_'); if (mapOf(h0)) st.map = h0;
 shown = 'simple'; draw(); setBase();

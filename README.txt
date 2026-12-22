@@ -27,6 +27,7 @@ FILES
   js/app.js              Behaviour, zone colours, map settings
   data/zones.js          Traced zones as GeoJSON. version "snap" is matched to
                          real borders, "drawn" is as the map drew them.
+  data/outlines.js       Lines for "Outline another map", Thailand included
   data/basemap.js        The built-in modern map (Natural Earth)
   data/scans/            Straightened scans, stored as text so they load
                          straight from disk. Web Mercator, 93 to 110 E and
