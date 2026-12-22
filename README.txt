@@ -23,7 +23,7 @@ LINK TO ONE MAP
 FILES
   index.html             Page text
   css/style.css          Look
-  js/claims.js           Dates, recipients, stated and traced areas
+  js/claims.js           Map titles, references, dates, recipients and areas
   js/app.js              Behaviour, zone colours, map settings
   data/zones.js          Traced zones as GeoJSON. version "snap" is matched to
                          real borders, "drawn" is as the map drew them.

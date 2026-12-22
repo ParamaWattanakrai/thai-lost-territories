@@ -28,10 +28,16 @@ function simpleStyle() {
       {id:'province-name',type:'symbol',source:'provn',minzoom:5.9,layout:{'text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':12,'symbol-sort-key':['get','a'],'text-letter-spacing':.04},paint:{...text,'text-color':c.soft}},
       {id:'city-name',type:'symbol',source:'city',filter:['<=',['get','rank'],['step',['zoom'],2,5.4,4,6.4,10]],layout:{'text-field':['get','name'],'text-font':['Noto Sans Regular'],'text-size':13,'text-variable-anchor':['bottom','left','right','top'],'text-radial-offset':.45,'symbol-sort-key':['get','rank']},paint:text}]};
 }
+// The map library can't join the letters of Khmer, Burmese and similar scripts, so those labels use the Latin name only.
+function readable(l) {
+  const f = l.layout?.['text-field']; if (!f || !/name/.test(JSON.stringify(f))) return l;
+  const ok = x => ['is-supported-script', ['to-string', x]], latin = ['coalesce', ['get','name_en'], ['get','name:latin'], ['get','name']];
+  return {...l, layout:{...l.layout, 'text-field':['case', ok(f), f, ok(latin), latin, '']}};
+}
 // Put our layers between the modern map's shapes and its borders and place names.
 function compose(base) {
   const isBorder = l => /^boundary/.test(l.id), under = [], borders = [], labels = [];
-  for (const l of base.layers) (l.type === 'symbol' ? labels : isBorder(l) ? borders : under).push(l);
+  for (const l of base.layers) l.type === 'symbol' ? labels.push(readable(l)) : (isBorder(l) ? borders : under).push(l);
   labelLayers = labels.filter(l => l.layout?.visibility !== 'none').map(l => l.id);
   const fill = ['match', ['get','t'], ...Object.entries(COLOURS).flat(), '#ccc'];
   return {...base, sources:{...base.sources, zones:{type:'geojson',data:EMPTY}, compare:{type:'geojson',data:EMPTY}, thailand:{type:'geojson',data:THAILAND}},
@@ -125,7 +131,8 @@ function draw() {
   const m = mapOf(st.map), cs = claimsOf(st.map);
   for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.dataset.m === st.map);
   $('mh').textContent = `${m.author}, ${m.year}`;
-  $('ms').textContent = `${m.th === m.author ? '' : m.th + '. '}${m.losses} losses, about ${fmt(m.drawn)} km² drawn` + (m.beyond1940 > 500 ? `, ${fmt(m.beyond1940)} km² of it outside the 1940 outline.` : '.');
+  $('mw').innerHTML = `${m.th ? `<span lang="th">${m.th}</span><br>` : ''}<b>${m.work}</b>${m.en ? ` (${m.en})` : ''}`;
+  $('ms').textContent = `${m.losses} losses, about ${fmt(m.drawn)} km² drawn` + (m.beyond1940 > 500 ? `, ${fmt(m.beyond1940)} km² of it outside the 1940 outline.` : '.');
   for (const k of ['base','cmp','ver','op','scan','sheet']) $(k).value = st[k];
   $('shl').style.display = st.map === 'rtsd_1940' ? '' : 'none';
   $('leg').innerHTML = cs.map(c => `<li><button data-t="${c.t}" aria-pressed="false">${chip(c.t, c.n)}<span>${TERRITORIES[c.t][0]}<small lang="th">${TERRITORIES[c.t][1]}</small>${core.has(c.t) ? '' : '<small><em>Not on the 1940 map</em></small>'}</span><span>${c.ce}${c.be ? ' · พ.ศ. ' + c.be : ''}<small>${c.to}</small></span></button></li>`).join('');
@@ -143,17 +150,12 @@ $('sheet').onchange = e => { st.sheet = e.target.value; if (!st.scan) { st.scan 
 $('op').oninput = e => { st.op = +e.target.value; tune(); }; $('scan').oninput = e => { st.scan = +e.target.value; tune(); paintScan(); };
 $('both').onclick = () => { st.cmp = 'crma_2013'; st.sel = null; choose('video_2008'); map.fitBounds(VIEW, {padding:8}); $('atlas').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); };
 addEventListener('hashchange', () => { const h = location.hash.slice(1).replace('-', '_'); if (mapOf(h) && h !== st.map) choose(h); });
-const retheme = () => { if (shown === 'simple') swap(simpleStyle(), 'simple'); };
-// Light unless the reader picks dark; the choice is remembered in this browser.
-const look = d => { document.documentElement.dataset.look = d ? 'dark' : 'light'; $('look').textContent = d ? 'Light mode' : 'Dark mode'; };
-let dark = false; try { dark = localStorage.getItem('tlt-look') === 'dark'; } catch {}
-look(dark); $('look').onclick = () => { dark = !dark; look(dark); try { localStorage.setItem('tlt-look', dark ? 'dark' : 'light'); } catch {} retheme(); };
 
 // area comparison: the video against the 2013 poster
 const A = claimsOf('video_2008'), C = claimsOf('crma_2013'), top = Math.max(...[...A, ...C].flatMap(c => [c.stated || 0, c.traced || 0]));
 const bar = (v, col, none) => v == null ? `<s class="no">${none}</s>` : `<s style="--c:var(--${col});--w:${(v / top).toFixed(4)}">${fmt(v)}</s>`;
-const cell = (c, l) => `<td data-l="${l}">${bar(c.stated, 'hit', 'No figure stated')}${bar(c.traced, 'teal', 'Shown as a point')}</td>`, sum = (cs, k) => cs.reduce((a, c) => a + (c[k] || 0), 0);
-const total = (cs, l) => `<td data-l="${l}"><s style="--c:var(--hit)">${fmt(sum(cs, 'stated'))}</s><s style="--c:var(--teal)">about ${fmt(Math.round(sum(cs, 'traced') / 1000) * 1000)}</s></td>`;
+const cell = (c, l) => `<td data-l="${l}">${bar(c.stated, 'pale', 'No figure stated')}${bar(c.traced, 'deep', 'Shown as a point')}</td>`, sum = (cs, k) => cs.reduce((a, c) => a + (c[k] || 0), 0);
+const total = (cs, l) => `<td data-l="${l}"><s style="--c:var(--pale)">${fmt(sum(cs, 'stated'))}</s><s style="--c:var(--deep)">about ${fmt(Math.round(sum(cs, 'traced') / 1000) * 1000)}</s></td>`;
 $('ab').innerHTML = `<thead><tr><th>Territory</th><th>Video, c. 2008–11</th><th>CRMA, 2013</th></tr></thead><tbody>${C.map(c => `<tr><th scope="row">${TERRITORIES[c.t][0]}</th>${cell(A.find(a => a.t === c.t), 'Video')}${cell(c, 'CRMA')}</tr>`).join('')}</tbody><tfoot><tr><th scope="row">Total</th>${total(A, 'Video')}${total(C, 'CRMA')}</tr></tfoot>`;
 
 // which map counts which loss, in order of the event
@@ -161,7 +163,32 @@ const order = ['penang','tenasserim','ha_tien','hsenwi','perak','sipsong_panna',
 const years = t => { const y = CLAIMS.filter(c => c.t === t).flatMap(c => c.ce.split('–')).map(Number), a = Math.min(...y), b = Math.max(...y); return a === b ? a : `${a}–${b}`; };
 $('mx').innerHTML = `<thead><tr><th>Claimed loss</th>${MAPS.map(m => `<th>${m.year}</th>`).join('')}</tr></thead><tbody>${order.map(t => `<tr class="${core.has(t) ? '' : 'add'}"><th scope="row">${TERRITORIES[t][0]}<br><small>${years(t)}</small></th>${MAPS.map(m => { const c = CLAIMS.find(c => c.map === m.id && c.t === t); return `<td>${c ? chip(t, c.n) : ''}</td>`; }).join('')}</tr>`).join('')}</tbody>`;
 
+// graph: claims and area against year of publication, two panels on one time axis
+const NS = 'http://www.w3.org/2000/svg';
+function graph() {
+  const w = $('graph').clientWidth, narrow = w < 560, L = narrow ? 34 : 52, R = narrow ? 26 : 40, H = 520, X = y => L + (y - 1937) / (2016 - 1937) * (w - L - R);
+  const P1 = {top:44, bot:214, max:15, ticks:[0,5,10,15], f:v => v}, P2 = {top:292, bot:472, max:1200, ticks:[0,400,800,1200], f:fmt};
+  const Y = (p, v) => p.bot - v / p.max * (p.bot - p.top), area = m => m.drawn / 1000, stated = {video_2008:sum(A, 'stated') / 1000, crma_2013:sum(C, 'stated') / 1000};
+  const grid = p => p.ticks.map(t => `<line x1="${L}" x2="${w - R + 14}" y1="${Y(p,t)}" y2="${Y(p,t)}" stroke="var(--rule)"/><text x="${L - 7}" y="${Y(p,t) + 5}" text-anchor="end">${p.f(t)}</text>`).join('');
+  const path = (p, v) => `<path d="M${MAPS.map(m => X(m.x) + ' ' + Y(p, v(m))).join('L')}" fill="none" stroke="var(--deep)" stroke-width="2" stroke-linejoin="round"/>`;
+  const years = narrow ? [1940,1960,1980,2000] : [1940,1950,1960,1970,1980,1990,2000,2010];
+  const side = m => m.id === 'video_2008' || (narrow && m.id === 'rtsd_2003') ? 'end' : m.id === 'crma_2013' ? 'start' : 'middle', dx = m => ({video_2008:3, crma_2013:-3})[m.id] || 0;
+  const dot = m => { const x = X(m.x), y1 = Y(P1, m.losses), y2 = Y(P2, area(m)), s = stated[m.id];
+    const tip = `${m.author}, ${m.year}: ${m.losses} losses, about ${fmt(m.drawn)} km² traced${s ? `, ${fmt(Math.round(s * 1000))} km² stated` : ''}`, half = m.x > 2005 ? (X(2013) - X(2009.5)) / 2 : 17;
+    return `<a href="#${m.id.replace('_','-')}" data-m="${m.id}" aria-label="${tip}"><title>${tip}</title><rect class="hit" x="${x - half}" y="${P1.top - 14}" width="${half * 2}" height="${P2.bot - P1.top + 14}"/>` +
+      `<circle cx="${x}" cy="${y1}" r="5" fill="var(--deep)" stroke="var(--alt)" stroke-width="2"/><text class="v" x="${x + dx(m)}" y="${y1 - 12}" text-anchor="${side(m)}">${m.losses}</text>` +
+      (s ? `<rect x="${x - 4.5}" y="${Y(P2,s) - 4.5}" width="9" height="9" fill="var(--pale)" stroke="var(--alt)" stroke-width="1.5"/>` : '') +
+      `<circle cx="${x}" cy="${y2}" r="5" fill="var(--deep)" stroke="var(--alt)" stroke-width="2"/><text class="v" x="${x + dx(m)}" y="${narrow && m.id === 'thongbai_1963' ? y2 + 22 : y2 - 12}" text-anchor="${side(m)}">${fmt(area(m))}</text></a>`; };
+  $('graph').innerHTML = `<svg xmlns="${NS}" viewBox="0 0 ${w} ${H}" height="${H}" role="group" aria-label="Claims and area by year of publication">` +
+    `<text class="t" x="0" y="16">Losses claimed</text>${grid(P1)}${path(P1, m => m.losses)}` +
+    `<text class="t" x="0" y="248">Area, thousand km²</text><circle cx="6" cy="267" r="5" fill="var(--deep)"/><text x="17" y="272">Traced from the drawing</text><rect x="${narrow ? 186 : 200}" y="262" width="9" height="9" fill="var(--pale)"/><text x="${narrow ? 201 : 215}" y="272">Stated by the map</text>${grid(P2)}${path(P2, area)}` +
+    years.map(y => `<text x="${X(y)}" y="${H - 20}" text-anchor="middle">${y}</text>`).join('') + `<text x="${(L + w - R) / 2}" y="${H}" text-anchor="middle">Year the map was published</text>` + MAPS.map(dot).join('') + '</svg>';
+}
+graph(); new ResizeObserver(graph).observe($('graph'));
+$('graph').onclick = e => { const a = e.target.closest('a'); if (!a) return; e.preventDefault(); choose(a.dataset.m); $('atlas').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); };
+$('refs').innerHTML = MAPS.map(m => `<li>${m.author}${m.th ? ` (<span lang="th">${m.th}</span>)` : ''}. <b>${m.work}</b>${m.en ? ` (${m.en})` : ''}. ${m.ref}${m.links.length ? ' ' + m.links.map(([t, u]) => `<a href="${u}">${t}</a>`).join(', ') + '.' : ''}</li>`).join('');
+
 const h0 = location.hash.slice(1).replace('-', '_'); if (mapOf(h0)) st.map = h0;
-shown = 'simple'; if (dark) retheme(); draw(); setBase();
+shown = 'simple'; draw(); setBase();
 window.ATLAS = {map, state:st, draw, setBase};
 })();

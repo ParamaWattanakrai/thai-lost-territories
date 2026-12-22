@@ -1,12 +1,12 @@
-// The seven maps, the territories, and every claim as printed.
+// The seven maps. work = original title, en = English translation, x = position on the graph.
 window.MAPS = [
-  {"id": "rtsd_1940", "year": "1940", "author": "Royal Thai Survey Department", "th": "กรมแผนที่", "losses": 8, "drawn": 562000, "beyond1940": 0},
-  {"id": "phunphon_1957", "year": "c. 1957", "author": "Phunphon Atsanachinda", "th": "พูนพล อาสนจินดา", "losses": 7, "drawn": 550000, "beyond1940": 0},
-  {"id": "thongbai_1963", "year": "1963", "author": "Thongbai Taengnoi", "th": "ทองใบ แตงน้อย", "losses": 8, "drawn": 524000, "beyond1940": 8000},
-  {"id": "wyatt_1984", "year": "1984", "author": "David K. Wyatt", "th": "David K. Wyatt", "losses": 7, "drawn": 493000, "beyond1940": 13000},
-  {"id": "rtsd_2003", "year": "2003", "author": "RTSD, International Boundary Division", "th": "กองเขตแดนระหว่างประเทศ", "losses": 13, "drawn": 747000, "beyond1940": 261000},
-  {"id": "video_2008", "year": "c. 2008–11", "author": "Anonymous video", "th": "เสียดินแดน ๑๔ ครั้งยังอาลัย", "losses": 14, "drawn": 1010000, "beyond1940": 454000},
-  {"id": "crma_2013", "year": "2013", "author": "Chulachomklao Royal Military Academy", "th": "โรงเรียนนายร้อยพระจุลจอมเกล้า", "losses": 14, "drawn": 852000, "beyond1940": 337000}
+  {"id": "rtsd_1940", "year": "1940", "losses": 8, "drawn": 562000, "beyond1940": 0, "author": "Royal Thai Survey Department", "th": "กรมแผนที่ทหาร", "x": 1940, "work": "แผนที่ประวัติอาณาเขตต์ไทย", "en": "Map of the History of Thailand’s Boundary", "ref": "1940 (พ.ศ. 2483). Two sheets: hatched and colour. The colour sheet’s imprint gives the department’s name as กรมแผนที่.", "links": [["Hatched sheet", "https://commons.wikimedia.org/wiki/File:Thailand_Territorial_History_Map_Royal_Thai_Survey_Department_1940.png"], ["Colour sheet", "https://en.wikipedia.org/wiki/File:%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%A7%E0%B8%B1%E0%B8%95%E0%B8%B4%E0%B8%AD%E0%B8%B2%E0%B8%93%E0%B8%B2%E0%B9%80%E0%B8%82%E0%B8%95%E0%B8%95%E0%B9%8C%E0%B9%84%E0%B8%97%E0%B8%A2_(%E0%B8%9E.%E0%B8%A8._2483).jpg"]]},
+  {"id": "phunphon_1957", "year": "c. 1957", "losses": 7, "drawn": 550000, "beyond1940": 0, "author": "Phunphon Atsanachinda", "th": "พูนพล อาสนจินดา", "x": 1957, "work": "การเสียดินแดนของไทย", "en": "Thailand’s Territorial Losses", "ref": "In บันไดประวัติศาสตร์ไทยแต่โบราณ (The Steps of Thai History since Antiquity), c. 1957.", "links": [["Scans", "https://www.facebook.com/media/set/?set=a.482950368446550"]]},
+  {"id": "thongbai_1963", "year": "1963", "losses": 8, "drawn": 524000, "beyond1940": 8000, "author": "Thongbai Taengnoi", "th": "ทองใบ แตงน้อย", "x": 1963, "work": "แผนที่ประวัติศาสตร์ไทย แสดงประวัติอาณาเขตไทยส่วนต่าง ๆ ที่เสียไป", "en": "Historical Map of Thailand Showing the Parts Lost", "ref": "In แผนที่ภูมิศาสตร์ (Geographical Atlas), p. 39, 1963 (พ.ศ. 2506).", "links": [["Scans", "https://www.facebook.com/media/set/?set=a.417325804970815.83851.194922293877835"]]},
+  {"id": "wyatt_1984", "year": "1984", "losses": 7, "drawn": 493000, "beyond1940": 12000, "author": "David K. Wyatt", "th": "", "x": 1984, "work": "Thai territorial losses, 1785–1909", "en": "", "ref": "In Thailand: A Short History, p. 193, Yale University Press, first published 1984. This scan carries a 2002 copyright line, so it comes from a later edition (ISBN 0300084757).", "links": []},
+  {"id": "rtsd_2003", "year": "2003", "losses": 13, "drawn": 747000, "beyond1940": 261000, "author": "RTSD, International Boundary Division", "th": "กองเขตแดนระหว่างประเทศ กรมแผนที่ทหาร", "x": 2003, "work": "แผนที่แสดงการเสียดินแดนของสยาม", "en": "Map Showing the Territorial Losses of Siam", "ref": "2003 (พ.ศ. 2546).", "links": [["Pantip copy", "https://pantip.com/topic/34354608"]]},
+  {"id": "video_2008", "year": "c. 2008–11", "losses": 14, "drawn": 1010000, "beyond1940": 454000, "author": "Anonymous video", "th": "ไม่ทราบผู้จัดทำ", "x": 2009.5, "work": "เสียดินแดน ๑๔ ครั้งยังอาลัย", "en": "Fourteen Territorial Losses, Still Mourned", "ref": "Circulated c. 2008–11. Its song is แหล่เสียดินแดน ๑๔ ครั้ง by ทวี ไมตรีจิต.", "links": [["Video 1", "https://www.youtube.com/watch?v=OFbQWoveELI"], ["Video 2", "https://www.youtube.com/watch?v=KETyG1B3IhU"], ["Facebook post", "https://www.facebook.com/NewToDayTime/posts/%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%A1%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%B9%E0%B8%8D%E0%B9%80%E0%B8%AA%E0%B8%B5%E0%B8%A2%E0%B8%95%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B9%81%E0%B8%95%E0%B9%88%E0%B9%83%E0%B8%99%E0%B8%AD%E0%B8%94%E0%B8%B5%E0%B8%95-%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%82%E0%B8%AD%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B9%80%E0%B8%97%E0%B8%A8%E0%B9%84%E0%B8%97%E0%B8%A2%E0%B8%95%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B9%81%E0%B8%95%E0%B9%88%E0%B8%AD%E0%B8%94%E0%B8%B5%E0%B8%95-%E0%B8%81%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B8%97%E0%B8%B5/1337230120697110/"], ["Matichon Weekly article", "https://www.matichon.co.th/weekly/column/article_849939"]]},
+  {"id": "crma_2013", "year": "2013", "losses": 14, "drawn": 852000, "beyond1940": 337000, "author": "Chulachomklao Royal Military Academy", "th": "กองวิชาประวัติศาสตร์การสงคราม โรงเรียนนายร้อยพระจุลจอมเกล้า", "x": 2013, "work": "แผนที่แสดงการเสียดินแดนของไทย 14 ครั้ง", "en": "Map Showing Thailand’s 14 Territorial Losses", "ref": "In เอกสารการจัดการความรู้ เรื่อง “การจัดทำแผนที่การเสียดินแดนของไทย ๑๔ ครั้ง”, อำนาจ ไกรสงคราม and others, 2013.", "links": [["PDF, archived", "https://web.archive.org/web/20230406235959/http://kmlo.crma.ac.th/kmnew/wp-content/uploads/2018/05/km56_14.pdf"]]}
 ];
 
 // id: [English, Thai]
@@ -28,23 +28,22 @@ window.TERRITORIES = {
   preah_vihear: ["Preah Vihear temple", "ปราสาทพระวิหาร"]
 };
 
-// map, number on the map, territory, Buddhist year as printed, CE year, recipient as printed,
-// stated km2 (null when the map gives none), traced km2
+// be = Buddhist year as printed, to = recipient as printed, stated = km2 the map gives, traced = km2 measured
 window.CLAIMS = [
   {"map": "rtsd_1940", "n": 1, "t": "penang", "be": "2329–2343", "ce": "1786–1800", "to": "Britain", "stated": null, "traced": 1420},
   {"map": "rtsd_1940", "n": 2, "t": "tenasserim", "be": "2336", "ce": "1793", "to": "Burma", "stated": null, "traced": 37700},
   {"map": "rtsd_1940", "n": 3, "t": "cambodia_1867", "be": "2410", "ce": "1867", "to": "France", "stated": null, "traced": 119600},
   {"map": "rtsd_1940", "n": 4, "t": "sip_song_chau_tai", "be": "2431", "ce": "1888", "to": "France", "stated": null, "traced": 62900},
-  {"map": "rtsd_1940", "n": 5, "t": "laos_1893", "be": "2436", "ce": "1893", "to": "France", "stated": null, "traced": 229100},
-  {"map": "rtsd_1940", "n": 6, "t": "west_bank_1904", "be": "2447", "ce": "1904", "to": "France", "stated": null, "traced": 39300},
+  {"map": "rtsd_1940", "n": 5, "t": "laos_1893", "be": "2436", "ce": "1893", "to": "France", "stated": null, "traced": 228500},
+  {"map": "rtsd_1940", "n": 6, "t": "west_bank_1904", "be": "2447", "ce": "1904", "to": "France", "stated": null, "traced": 40000},
   {"map": "rtsd_1940", "n": 7, "t": "west_cambodia_1907", "be": "2450", "ce": "1907", "to": "France", "stated": null, "traced": 34000},
   {"map": "rtsd_1940", "n": 8, "t": "malay_1909", "be": "2452", "ce": "1909", "to": "Britain", "stated": null, "traced": 38000},
   {"map": "phunphon_1957", "n": 1, "t": "tenasserim", "be": "2368", "ce": "1826", "to": "Britain", "stated": null, "traced": 37400},
   {"map": "phunphon_1957", "n": 2, "t": "cambodia_1867", "be": "2410", "ce": "1867", "to": "France", "stated": null, "traced": 113500},
   {"map": "phunphon_1957", "n": 3, "t": "sip_song_chau_tai", "be": "2431", "ce": "1888", "to": "France", "stated": null, "traced": 60300},
-  {"map": "phunphon_1957", "n": 4, "t": "laos_1893", "be": "2436", "ce": "1893", "to": "France", "stated": null, "traced": 222900},
-  {"map": "phunphon_1957", "n": 5, "t": "west_bank_1904", "be": "2446", "ce": "1904", "to": "France", "stated": null, "traced": 42200},
-  {"map": "phunphon_1957", "n": 6, "t": "west_cambodia_1907", "be": "2449", "ce": "1907", "to": "France", "stated": null, "traced": 34400},
+  {"map": "phunphon_1957", "n": 4, "t": "laos_1893", "be": "2436", "ce": "1893", "to": "France", "stated": null, "traced": 222300},
+  {"map": "phunphon_1957", "n": 5, "t": "west_bank_1904", "be": "2446", "ce": "1904", "to": "France", "stated": null, "traced": 42800},
+  {"map": "phunphon_1957", "n": 6, "t": "west_cambodia_1907", "be": "2449", "ce": "1907", "to": "France", "stated": null, "traced": 34600},
   {"map": "phunphon_1957", "n": 7, "t": "malay_1909", "be": "2451", "ce": "1909", "to": "Britain", "stated": null, "traced": 39100},
   {"map": "thongbai_1963", "n": 1, "t": "penang", "be": "2329–2343", "ce": "1786–1800", "to": "Britain", "stated": null, "traced": 1020},
   {"map": "thongbai_1963", "n": 2, "t": "tenasserim", "be": "2336", "ce": "1793", "to": "Burma", "stated": null, "traced": 38500},
